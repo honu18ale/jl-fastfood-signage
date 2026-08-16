@@ -1,0 +1,342 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-playfair);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ========= JL Fast Food Brand Palette =========
+   Naranja vibrante + Violeta intenso + Negro absoluto
+   Inspirado en el logo real del local
+*/
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.08 0 0); /* negro profundo */
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.13 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.13 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  /* Naranja vibrante (#FF8C00) */
+  --primary: oklch(0.71 0.19 55);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* Violeta intenso (#6A0DAD) */
+  --violet: oklch(0.42 0.22 305);
+  --violet-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.22 0.04 305);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.42 0.22 305); /* violet as accent */
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.71 0.19 55);
+  --chart-1: oklch(0.71 0.19 55);
+  --chart-2: oklch(0.42 0.22 305);
+  --chart-3: oklch(0.6 0.18 65);
+  --chart-4: oklch(0.5 0.2 305);
+  --chart-5: oklch(0.8 0.16 55);
+  --sidebar: oklch(0.13 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.71 0.19 55);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.42 0.22 305);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.71 0.19 55);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-black text-foreground;
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+}
+
+/* ========= JL Digital Signage Animations ========= */
+
+/* Persistent pulse glow for the JL logo (violet + orange combo) */
+@keyframes jl-logo-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 30px rgba(249, 115, 22, 0.5),
+      0 0 60px rgba(106, 13, 173, 0.4),
+      0 0 90px rgba(249, 115, 22, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow:
+      0 0 50px rgba(249, 115, 22, 0.8),
+      0 0 100px rgba(106, 13, 173, 0.6),
+      0 0 130px rgba(249, 115, 22, 0.3);
+    transform: scale(1.04);
+  }
+}
+.logo-glow {
+  animation: jl-logo-glow 3.5s ease-in-out infinite;
+}
+
+/* Slow logo pulse only (no scale) */
+@keyframes jl-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.logo-pulse {
+  animation: jl-pulse 4s ease-in-out infinite;
+}
+
+/* Ken Burns slow zoom for hero photos */
+@keyframes ken-burns-zoom {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.12) translate(-1.5%, -1%);
+  }
+  100% {
+    transform: scale(1.08) translate(1%, 1.5%);
+  }
+}
+.ken-burns {
+  animation: ken-burns-zoom 12s ease-in-out infinite alternate;
+}
+
+/* Slow zoom for menu board featured photo */
+@keyframes slow-zoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+.slow-zoom {
+  animation: slow-zoom 9s ease-out forwards;
+}
+
+/* Marquee / ticker for scrolling text bar */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+/* Slide-in from right */
+@keyframes slide-in-right {
+  from { transform: translateX(60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.slide-in-right {
+  animation: slide-in-right 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Slide-in from left */
+@keyframes slide-in-left {
+  from { transform: translateX(-60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.slide-in-left {
+  animation: slide-in-left 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Slide up */
+@keyframes slide-up {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.slide-up {
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Fade in */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in {
+  animation: fade-in 0.8s ease-out both;
+}
+
+/* Scale in (for big titles) */
+@keyframes scale-in {
+  from { transform: scale(0.85); opacity: 0; }
+  60% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.scale-in {
+  animation: scale-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Staggered list fade-in for menu items */
+@keyframes list-item-in {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.list-item {
+  animation: list-item-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Pulse glow ring for promo badge */
+@keyframes ring-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 18px rgba(249, 115, 22, 0);
+  }
+}
+.ring-pulse {
+  animation: ring-pulse 2.4s ease-out infinite;
+}
+
+/* Pulse glow ring violet variant */
+@keyframes ring-pulse-violet {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(106, 13, 173, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 18px rgba(106, 13, 173, 0);
+  }
+}
+.ring-pulse-violet {
+  animation: ring-pulse-violet 2.4s ease-out infinite;
+}
+
+/* Rotating slow */
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.rotate-slow {
+  animation: rotate-slow 18s linear infinite;
+}
+
+/* Animated gradient sweep (orange → violet) */
+@keyframes gradient-shift-ov {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animated-gradient-ov {
+  background-size: 200% 200%;
+  animation: gradient-shift-ov 8s ease infinite;
+}
+
+/* Floating element */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Scene transition wrapper */
+.scene-enter {
+  animation: fade-in 0.6s ease-out both;
+}
+
+/* Text shimmer — orange to gold */
+@keyframes shimmer-orange {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.text-shimmer-orange {
+  background: linear-gradient(
+    90deg,
+    #f97316 0%,
+    #fde68a 50%,
+    #f97316 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-orange 3s linear infinite;
+}
+
+/* Text shimmer — violet to pink */
+@keyframes shimmer-violet {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.text-shimmer-violet {
+  background: linear-gradient(
+    90deg,
+    #7c3aed 0%,
+    #c4b5fd 50%,
+    #7c3aed 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-violet 3s linear infinite;
+}
+
+/* Scrollbar removal */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Bounce subtle arrow */
+@keyframes bounce-x {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+.bounce-x {
+  animation: bounce-x 1.6s ease-in-out infinite;
+}
+
+/* Spinning flame */
+@keyframes spin-flame {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-3px) scale(1.1); opacity: 0.85; }
+}
+.flame-bounce {
+  animation: spin-flame 1.5s ease-in-out infinite;
+}
